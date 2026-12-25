@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(Template VERSION 1.0 LANGUAGES CXX)
+project(GuardianShieldNoHand VERSION 1.0 LANGUAGES CXX)
 
 if(DEFINED ENV{SKYRIM_MODS_FOLDER} AND IS_DIRECTORY "$ENV{SKYRIM_MODS_FOLDER}")
     set(OUTPUT_FOLDER "$ENV{SKYRIM_MODS_FOLDER}/${PROJECT_NAME}")
@@ -59,4 +59,14 @@ if(DEFINED OUTPUT_FOLDER)
             VERBATIM
         )
     endif()
+
+    # Alvo separado: POST_BUILD só roda quando a DLL é religada, e este arquivo pode mudar sozinho.
+    set(CIF_RULES "SKSE/CoreImpactFramework/${PROJECT_NAME}.json")
+    add_custom_target(DeployAssets ALL
+        COMMAND "${CMAKE_COMMAND}" -E make_directory "${OUTPUT_FOLDER}/SKSE/CoreImpactFramework"
+        COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "${CMAKE_CURRENT_SOURCE_DIR}/assets/${CIF_RULES}"
+            "${OUTPUT_FOLDER}/${CIF_RULES}"
+        VERBATIM
+    )
 endif()

@@ -13,3 +13,7 @@ cmake-build*
 
 Data/*
 Interface/*
+
+specs/*
+.claude/skills/speckit-*
+.specify/*

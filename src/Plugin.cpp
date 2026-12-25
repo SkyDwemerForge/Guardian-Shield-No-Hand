@@ -1,4 +1,9 @@
 #include "PCH.h"
+#include "FirstPersonShield.h"
+#include "ShieldBlock.h"
+#include "ShieldExclusion.h"
+#include "ShieldFit.h"
+#include "ShieldModels.h"
 
 #ifdef DEBUG_LOGGING
 #include <Windows.h>
@@ -11,7 +16,7 @@ namespace
     {
         if (auto path = SKSE::log::log_directory())
         {
-            *path /= "ModNameHere.log";
+            *path /= "GuardianShieldNoHand.log";
             auto sink = std::make_shared<spdlog::sinks::basic_file_sink_mt>(path->string(), true);
             auto logger = std::make_shared<spdlog::logger>("global", sink);
             spdlog::set_default_logger(logger);
@@ -25,6 +30,18 @@ namespace
     {
         if (!msg)
             return;
+        if (msg->type == SKSE::MessagingInterface::kDataLoaded)
+        {
+            ShieldExclusion::Install();
+            ShieldBlock::Install();
+            FirstPersonShield::Install();
+            ShieldModels::Install();
+            ShieldFit::Install();
+        }
+        else if (msg->type == SKSE::MessagingInterface::kPreLoadGame)
+        {
+            ShieldFit::ReleaseReferences();
+        }
     }
 
     bool LoadPlugin(const SKSE::LoadInterface *skse)

@@ -1,4 +1,5 @@
 {
   "cmake.useCMakePresets": "always",
-  "cmake.configureOnOpen": true
+  "cmake.configureOnOpen": true,
+  "sonarlint.pathToCompileCommands": "${workspaceFolder}\\build\\debug\\compile_commands.json"
 }
